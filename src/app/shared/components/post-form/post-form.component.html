@@ -1,0 +1,26 @@
+
+
+<div class="card">
+    <div class="card-body">
+        <form #postForm="ngForm" (ngSubmit)="onPostAdd()">
+            <div class="form-group">
+                <label for="title"><strong>Title<sup>*</sup></strong></label>
+            <input required ngModel name="title" #title="ngModel" type="text" class="form-control" >
+                <div class="text-danger" *ngIf="title.touched && title.hasError('required')" ><strong>
+                    Title is required field !!!
+                </strong></div>
+            </div>
+             <div class="form-group">
+                <label for="body"><strong>Body<sup>*</sup></strong></label>
+            <input required ngModel name="body" #body="ngModel" type="text" class="form-control">
+                <div class="text-danger" *ngIf="body.touched && body.hasError('required')" ><strong>
+                    Body is required field !!!
+                </strong></div>
+            </div>
+
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100"> Add Post </button>
+            <button *ngIf="isInEditMode" mat-raised-button color="primary" class="w-100" (click)="onUpdate()" type="button"> Update Post </button>
+
+        </form>
+    </div>
+</div>

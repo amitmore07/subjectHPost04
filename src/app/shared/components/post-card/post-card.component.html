@@ -1,0 +1,19 @@
+
+
+<div class="card h-100">
+    <div class="card-header">
+        <h2>
+            {{postArr.title}}
+        </h2>
+    </div>
+    <div class="card-body">
+        <p>
+            {{postArr.body}}
+        </p>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+        <button mat-raised-button color="primary" (click)="onEdit()"><mat-icon>edit</mat-icon></button>
+        <button mat-raised-button color="warn" (click)="onRemove(postArr.id)"><mat-icon>delete</mat-icon></button>
+
+    </div>
+</div>
